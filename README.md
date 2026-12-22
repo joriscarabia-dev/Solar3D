@@ -1,16 +1,28 @@
-# Solar-3D
+# Solar-3D — Laniakeon Solar
 
-Application éducative pour visualiser :
+Expérience WebGL procédurale inspirée de Laniakeon Solar : un soleil lumineux émet des atomes qui forment des chaînes ramifiées et un organisme spatial en expansion.
 
-- **les échelles de distances dans l'Univers**, des objets proches (Terre, Système solaire) jusqu'aux plus grandes structures cosmiques (superamas, univers observable) ;
-- **les signatures spectrales des éléments chimiques** (raies d'émission et d'absorption), telles qu'utilisées en spectroscopie astronomique.
+Cette version est une réinterprétation créée à partir du manifeste, de la configuration Capacitor et de la page HTML fournis. Ce n’est pas une restauration du code source original.
+
+## Fonctionnalités
+
+- Soleil 3D animé avec couronne lumineuse, prominences, halo et bloom ;
+- ciel étoilé et nébuleuses générés localement ;
+- croissance procédurale déterministe d’atomes et de branches ;
+- émissions de particules et ondes d’éruption ;
+- orbite à la souris ou au doigt, zoom par molette ou pincement ;
+- toucher le soleil pour déclencher une éruption ;
+- commandes Pause, Éruption et Régénérer ;
+- panneau de diagnostic avec croissance, particules, branches et FPS ;
+- interface responsive, navigation clavier et respect de `prefers-reduced-motion` ;
+- aucun asset distant ni backend requis.
 
 ## Stack technique
 
-- [React](https://react.dev/) — interface utilisateur
-- [Three.js](https://threejs.org/) — visualisation 3D des échelles de distances
-- [D3.js](https://d3js.org/) — rendu interactif des spectres
-- [Vite](https://vite.dev/) — build et serveur de développement
+- React 18 ;
+- Three.js avec OrbitControls et UnrealBloomPass ;
+- Vite ;
+- tests unitaires avec `node:test`.
 
 ## Démarrage
 
@@ -19,9 +31,28 @@ npm install
 npm run dev
 ```
 
-## Build
+Vite affiche ensuite l’adresse locale du serveur de développement.
+
+## Vérifications
 
 ```bash
+npm test
 npm run build
 npm run preview
 ```
+
+## Commandes
+
+- **Espace** : pause ou reprise ;
+- **E** : éruption solaire ;
+- **R** : nouvel organisme ;
+- **Échap** : fermer le diagnostic.
+
+## Structure
+
+- `src/three/SolarExperience.js` : rendu Three.js, particules, soleil et cycle d’animation ;
+- `src/simulation/organism.js` : génération déterministe des atomes, branches et liens ;
+- `src/simulation/growth.js` : croissance et étapes biologiques ;
+- `src/components/SolarCanvas.jsx` : cycle de vie React du moteur 3D ;
+- `src/App.jsx` : interface et commandes ;
+- `src/styles.css` : mise en page responsive et accessible.
